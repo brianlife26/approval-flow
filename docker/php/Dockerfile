@@ -39,6 +39,9 @@ RUN apt-get update && apt-get install -y nginx supervisor \
 COPY docker/php/nginx.conf /etc/nginx/sites-available/default
 COPY docker/php/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
+# 對齊 container 內 www-data 的 uid/gid 為 1000(host 端 brian),解決 bind mount 權限問題
+RUN usermod -u 1000 www-data && groupmod -g 1000 www-data
+
 WORKDIR /var/www/html
 
 EXPOSE 80
